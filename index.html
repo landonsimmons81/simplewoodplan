@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Wood Plan — DIY Woodworking Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --wood-dark:#2c1f0e; --wood-mid:#6b3f1f; --wood-warm:#c4793a;
+      --wood-light:#e8c89a; --paper:#faf7f2; --cream:#f2ede3;
+      --border:#e2d9cc; --muted:#9c8c7a; --ink:#1e160a;
+      --white:#ffffff; --green:#4a7c59;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Jost',sans-serif; background:var(--paper); color:var(--ink); font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+    /* NAV */
+    nav { position:sticky; top:0; z-index:100; background:rgba(250,247,242,0.93); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding:0 5vw; display:flex; align-items:center; justify-content:space-between; height:62px; }
+    .nav-logo { display:flex; align-items:center; gap:0.6rem; text-decoration:none; }
+    .nav-logo-icon { width:30px; height:30px; background:var(--wood-dark); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+    .nav-logo-text { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--ink); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-size:0.78rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--ink); }
+    .nav-cta { padding:0.45rem 1.1rem; background:var(--wood-dark); color:var(--white)!important; border-radius:100px; font-size:0.75rem!important; transition:background 0.2s!important; }
+    .nav-cta:hover { background:var(--wood-warm)!important; }
+
+    /* HERO */
+    .hero { max-width:1200px; margin:0 auto; padding:80px 5vw 60px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:5rem; align-items:center; opacity:0; transform:translateY(18px); animation:fadeUp 0.75s ease forwards 0.1s; }
+    .hero-tag { display:inline-flex; align-items:center; gap:0.4rem; background:var(--cream); border:1px solid var(--border); border-radius:100px; padding:0.3rem 0.8rem; font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--wood-mid); margin-bottom:1.4rem; }
+    .hero-tag::before { content:''; width:6px; height:6px; background:var(--wood-warm); border-radius:50%; }
+    .hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,4.5vw,3.8rem); font-weight:400; line-height:1.1; margin-bottom:1.2rem; }
+    .hero-title em { font-style:italic; color:var(--wood-warm); }
+    .hero-desc { color:var(--muted); font-size:0.92rem; line-height:1.8; max-width:420px; margin-bottom:2rem; }
+    .hero-actions { display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap; }
+    .btn-primary { padding:0.75rem 1.6rem; background:var(--wood-dark); color:var(--white); border-radius:100px; font-size:0.82rem; font-weight:600; letter-spacing:0.06em; text-decoration:none; transition:background 0.2s,transform 0.15s; display:inline-flex; align-items:center; gap:0.4rem; }
+    .btn-primary:hover { background:var(--wood-warm); transform:translateY(-1px); }
+    .btn-ghost { padding:0.75rem 1.4rem; border:1px solid var(--border); color:var(--muted); border-radius:100px; font-size:0.82rem; font-weight:500; text-decoration:none; transition:all 0.2s; }
+    .btn-ghost:hover { border-color:var(--ink); color:var(--ink); }
+    .hero-stats { display:flex; gap:2.5rem; margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--border); }
+    .hero-stat strong { display:block; font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:400; }
+    .hero-stat span { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+    .hero-visual { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+    .hero-swatch { background:var(--cream); border:1px solid var(--border); border-radius:10px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; transition:transform 0.2s; }
+    .hero-swatch:hover { transform:translateY(-3px); }
+    .hero-swatch:nth-child(1) { grid-column:span 2; aspect-ratio:2/1; background:var(--wood-dark); border-color:transparent; }
+    .hero-swatch:nth-child(1) .swatch-icon { font-size:2.5rem; opacity:0.5; }
+    .hero-swatch:nth-child(1) .swatch-label { color:rgba(255,255,255,0.4); }
+    .swatch-icon { font-size:1.8rem; }
+    .swatch-label { font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); text-align:center; }
+
+    /* TRUST BAR */
+    .trust-bar { background:var(--cream); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:1rem 5vw; }
+    .trust-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+    .trust-item { display:flex; align-items:center; gap:0.5rem; font-size:0.77rem; color:var(--muted); font-weight:500; }
+
+    /* FEATURED */
+    .featured { background:var(--wood-dark); color:var(--white); padding:5rem 5vw; }
+    .featured-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .featured-label { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--wood-light); margin-bottom:1rem; }
+    .featured-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:400; line-height:1.2; margin-bottom:1.2rem; }
+    .featured-desc { color:rgba(255,255,255,0.5); font-size:0.88rem; line-height:1.8; margin-bottom:1rem; }
+    .featured-includes { list-style:none; margin-bottom:2rem; }
+    .featured-includes li { display:flex; align-items:center; gap:0.6rem; font-size:0.83rem; color:rgba(255,255,255,0.65); padding:0.3rem 0; }
+    .featured-includes li::before { content:'✓'; color:var(--wood-light); font-size:0.75rem; font-weight:600; }
+    .featured-price { font-family:'Playfair Display',serif; font-size:2.2rem; margin-bottom:1.5rem; }
+    .featured-price small { font-family:'Jost',sans-serif; font-size:0.8rem; color:rgba(255,255,255,0.4); }
+    .featured-btn { display:inline-flex; align-items:center; gap:0.5rem; padding:0.8rem 1.8rem; background:var(--wood-warm); color:var(--white); border-radius:100px; font-size:0.82rem; font-weight:600; letter-spacing:0.06em; text-decoration:none; transition:opacity 0.2s,transform 0.15s; }
+    .featured-btn:hover { opacity:0.88; transform:translateY(-1px); }
+    .featured-visual { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:2rem; display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
+    .fv-tile { background:rgba(255,255,255,0.05); border-radius:8px; padding:1.2rem; display:flex; flex-direction:column; gap:0.4rem; }
+    .fv-tile:first-child { grid-column:span 2; background:rgba(196,121,58,0.12); }
+    .fv-tile-icon { font-size:1.4rem; opacity:0.5; }
+    .fv-tile-label { font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.3); }
+    .fv-tile-name { font-size:0.85rem; color:rgba(255,255,255,0.6); }
+
+    /* BUNDLE */
+    .bundle-strip { background:var(--cream); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:1.8rem 5vw; }
+    .bundle-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
+    .bundle-text strong { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:400; display:block; margin-bottom:0.25rem; }
+    .bundle-text p { font-size:0.83rem; color:var(--muted); }
+    .bundle-plans { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .bundle-tag { background:var(--white); border:1px solid var(--border); border-radius:100px; padding:0.3rem 0.75rem; font-size:0.75rem; font-weight:500; }
+    .bundle-plus { color:var(--muted); font-size:0.8rem; }
+    .bundle-actions { display:flex; align-items:center; gap:1.2rem; flex-shrink:0; }
+    .bundle-price { text-align:right; }
+    .bundle-price .was { font-size:0.78rem; color:var(--muted); text-decoration:line-through; display:block; }
+    .bundle-price .now { font-family:'Playfair Display',serif; font-size:1.5rem; display:block; }
+    .bundle-price .save { font-size:0.72rem; color:var(--green); font-weight:600; letter-spacing:0.04em; }
+
+    /* SECTION HEAD + FILTERS */
+    .section-head { max-width:1200px; margin:0 auto; padding:4rem 5vw 1.5rem; display:flex; align-items:flex-end; justify-content:space-between; }
+    .section-title { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:400; }
+    .section-link { font-size:0.78rem; color:var(--muted); text-decoration:none; letter-spacing:0.06em; border-bottom:1px solid var(--border); padding-bottom:2px; transition:color 0.2s,border-color 0.2s; }
+    .section-link:hover { color:var(--ink); border-color:var(--ink); }
+    .filter-bar { max-width:1200px; margin:0 auto; padding:0 5vw 1.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .filter-btn { padding:0.4rem 1rem; border:1px solid var(--border); background:transparent; border-radius:100px; font-family:'Jost',sans-serif; font-size:0.77rem; font-weight:500; letter-spacing:0.05em; color:var(--muted); cursor:pointer; transition:all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background:var(--wood-dark); border-color:var(--wood-dark); color:var(--white); }
+
+    /* GRID + CARDS */
+    .grid-wrap { max-width:1200px; margin:0 auto; padding:0 5vw 5rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:1.2rem; }
+    .card { background:var(--white); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; transition:box-shadow 0.25s,transform 0.2s; opacity:0; transform:translateY(14px); animation:fadeUp 0.55s ease forwards; }
+    .card:hover { box-shadow:0 8px 30px rgba(44,31,14,0.1); transform:translateY(-3px); }
+    .card:nth-child(1){animation-delay:0.15s} .card:nth-child(2){animation-delay:0.22s} .card:nth-child(3){animation-delay:0.29s} .card:nth-child(4){animation-delay:0.36s} .card:nth-child(5){animation-delay:0.43s}
+    .card-thumb { width:100%; aspect-ratio:4/3; background:var(--cream); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .card-thumb-bg { position:absolute; inset:0; background:linear-gradient(135deg,var(--cream) 0%,#ddd0bb 100%); }
+    .card-thumb-icon { font-size:4rem; opacity:0.2; position:relative; z-index:1; user-select:none; }
+    .card-badges { position:absolute; top:10px; left:10px; display:flex; gap:0.4rem; z-index:2; }
+    .badge { padding:0.2rem 0.55rem; border-radius:100px; font-size:0.62rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+    .badge-cat { background:rgba(255,255,255,0.92); border:1px solid var(--border); color:var(--muted); }
+    .badge-easy { background:rgba(74,124,89,0.15); color:var(--green); }
+    .badge-med { background:rgba(196,121,58,0.15); color:var(--wood-warm); }
+    .card-body { padding:1.2rem 1.2rem 0.8rem; flex:1; }
+    .card-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:400; line-height:1.25; margin-bottom:0.5rem; }
+    .card-desc { font-size:0.82rem; color:var(--muted); line-height:1.65; margin-bottom:0.8rem; }
+    .card-meta { display:flex; gap:1rem; flex-wrap:wrap; }
+    .card-meta-item { display:flex; align-items:center; gap:0.3rem; font-size:0.72rem; color:var(--muted); font-weight:500; }
+    .card-footer { padding:0.9rem 1.2rem; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+    .card-price { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:400; }
+    .card-price sub { font-family:'Jost',sans-serif; font-size:0.72rem; color:var(--muted); font-weight:400; vertical-align:baseline; }
+    .card-btn { display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1rem; background:var(--wood-dark); color:var(--white); border-radius:100px; font-size:0.77rem; font-weight:600; letter-spacing:0.05em; text-decoration:none; transition:background 0.2s,transform 0.15s; }
+    .card-btn:hover { background:var(--wood-warm); transform:translateY(-1px); }
+    .card-btn svg { width:11px; height:11px; stroke:currentColor; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* HOW IT WORKS */
+    .how { background:var(--cream); border-top:1px solid var(--border); padding:5rem 5vw; }
+    .how-inner { max-width:1200px; margin:0 auto; }
+    .how-title { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:400; margin-bottom:3rem; text-align:center; }
+    .how-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .how-step { text-align:center; padding:2rem 1.5rem; background:var(--white); border-radius:12px; border:1px solid var(--border); }
+    .how-step-num { width:36px; height:36px; background:var(--wood-dark); color:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1rem; margin:0 auto 1rem; }
+    .how-step-icon { font-size:1.8rem; margin-bottom:0.8rem; }
+    .how-step h3 { font-family:'Playfair Display',serif; font-size:1rem; font-weight:400; margin-bottom:0.5rem; }
+    .how-step p { font-size:0.82rem; color:var(--muted); line-height:1.7; }
+
+    /* FOOTER */
+    footer { background:var(--wood-dark); color:rgba(255,255,255,0.5); padding:3rem 5vw; }
+    .footer-inner { max-width:1200px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .footer-brand { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--white); display:flex; align-items:center; gap:0.5rem; }
+    .footer-tagline { font-size:0.8rem; margin-top:0.4rem; color:rgba(255,255,255,0.3); }
+    .footer-col h4 { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--wood-light); margin-bottom:0.8rem; font-weight:600; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+    .footer-col ul li a { font-size:0.82rem; color:rgba(255,255,255,0.45); text-decoration:none; transition:color 0.2s; }
+    .footer-col ul li a:hover { color:var(--white); }
+    .footer-bottom { max-width:1200px; margin:1.5rem auto 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .footer-bottom p { font-size:0.75rem; color:rgba(255,255,255,0.3); }
+    .footer-bottom a { color:var(--wood-light); text-decoration:none; }
+
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+    @media (max-width:780px) {
+      .hero, .featured-inner { grid-template-columns:1fr; gap:2.5rem; }
+      .hero-visual, .featured-visual { display:none; }
+      .how-steps { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+      .bundle-inner { flex-direction:column; align-items:flex-start; }
+      .footer-inner { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🪵</div>
+    <span class="nav-logo-text">Simple Wood Plan</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#plans">All Plans</a></li>
+    <li><a href="#bundle">Bundle</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="https://simplewoodplan.gumroad.com" target="_blank" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">Instant PDF Download</div>
+    <h1 class="hero-title">Build something <em>real</em><br>this weekend.</h1>
+    <p class="hero-desc">Step-by-step wood building plans designed for first-time builders. Every plan includes 3D diagrams, a full cut list, shopping list, and plain-English instructions — so you spend more time building and less time guessing.</p>
+    <div class="hero-actions">
+      <a href="#plans" class="btn-primary">Browse Plans <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="#how" class="btn-ghost">How it works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>$5–$12</strong><span>Per Plan</span></div>
+      <div class="hero-stat"><strong>12</strong><span>Plans Available</span></div>
+      <div class="hero-stat"><strong>PDF</strong><span>Instant Download</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-swatch"><span class="swatch-icon">🪑</span><span class="swatch-label">Outdoor Furniture</span></div>
+    <div class="hero-swatch"><span class="swatch-icon">🌿</span><span class="swatch-label">Garden</span></div>
+    <div class="hero-swatch"><span class="swatch-icon">🛖</span><span class="swatch-label">Storage</span></div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span>📐</span> Imperial measurements (inches &amp; feet)</div>
+    <div class="trust-item"><span>📋</span> Cut list + shopping list in every plan</div>
+    <div class="trust-item"><span>🔨</span> Basic tools only — no fancy workshop needed</div>
+    <div class="trust-item"><span>🔒</span> Secure checkout via Gumroad</div>
+  </div>
+</div>
+
+<section class="featured">
+  <div class="featured-inner">
+    <div>
+      <p class="featured-label">⭐ Most Popular Plan</p>
+      <h2 class="featured-title">Classic Adirondack Chair</h2>
+      <p class="featured-desc">One of the most iconic outdoor builds ever — and a lot more approachable than it looks. Cedar or pine, built in a weekend, looks great for decades.</p>
+      <ul class="featured-includes">
+        <li>3D diagrams + side &amp; front elevation views</li>
+        <li>Full cut list — every piece labeled</li>
+        <li>Lumber &amp; hardware shopping list</li>
+        <li>7 step-by-step build instructions</li>
+        <li>Finishing tips: paint, stain, cedar vs. pine</li>
+        <li>Build time: 1 weekend · Materials: ~$50–80</li>
+      </ul>
+      <div class="featured-price">$9 <small>USD — instant PDF download</small></div>
+      <a href="https://simplewoodplan.gumroad.com/l/adirondack-chair" class="featured-btn" target="_blank">Download Plan →</a>
+    </div>
+    <div class="featured-visual">
+      <div class="fv-tile"><div class="fv-tile-icon">🪑</div><div class="fv-tile-label">Featured Build</div><div class="fv-tile-name">Classic Adirondack Chair</div></div>
+      <div class="fv-tile"><div class="fv-tile-icon">⏱️</div><div class="fv-tile-label">Build Time</div><div class="fv-tile-name">1 Weekend</div></div>
+      <div class="fv-tile"><div class="fv-tile-icon">💰</div><div class="fv-tile-label">Materials</div><div class="fv-tile-name">~$50–80</div></div>
+      <div class="fv-tile"><div class="fv-tile-icon">🔨</div><div class="fv-tile-label">Skill Level</div><div class="fv-tile-name">Beginner</div></div>
+      <div class="fv-tile"><div class="fv-tile-icon">📄</div><div class="fv-tile-label">Format</div><div class="fv-tile-name">5-Page PDF</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="bundle-strip" id="bundle">
+  <div class="bundle-inner">
+    <div class="bundle-text">
+      <strong>Backyard Starter Bundle</strong>
+      <p>Chair + Side Table + Garden Bed — everything you need for a great outdoor space.</p>
+    </div>
+    <div class="bundle-plans">
+      <span class="bundle-tag">🪑 Adirondack Chair</span>
+      <span class="bundle-plus">+</span>
+      <span class="bundle-tag">🪵 Farmhouse Side Table</span>
+      <span class="bundle-plus">+</span>
+      <span class="bundle-tag">🌿 Raised Garden Bed</span>
+    </div>
+    <div class="bundle-actions">
+      <div class="bundle-price">
+        <span class="was">$21 separately</span>
+        <span class="now">$16</span>
+        <span class="save">SAVE $5</span>
+      </div>
+      <a href="https://simplewoodplan.gumroad.com/l/backyard-bundle" class="btn-primary" target="_blank">Get Bundle →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section-head" id="plans">
+  <h2 class="section-title">All Plans</h2>
+  <a href="https://simplewoodplan.gumroad.com" target="_blank" class="section-link">View on Gumroad →</a>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards(this,'all')">All (12)</button>
+  <button class="filter-btn" onclick="filterCards(this,'outdoor')">Outdoor Furniture</button>
+  <button class="filter-btn" onclick="filterCards(this,'garden')">Garden</button>
+  <button class="filter-btn" onclick="filterCards(this,'storage')">Storage</button>
+  <button class="filter-btn" onclick="filterCards(this,'kids')">Kids</button>
+  <button class="filter-btn" onclick="filterCards(this,'indoor')">Indoor</button>
+  <button class="filter-btn" onclick="filterCards(this,'workshop')">Workshop</button>
+</div>
+
+<div class="grid-wrap" id="grid">
+
+  <article class="card" data-category="outdoor">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🪑</span>
+      <div class="card-badges"><span class="badge badge-cat">Outdoor</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Classic Adirondack Chair</h2>
+      <p class="card-desc">The most iconic outdoor chair ever designed. Fan-style back slats, wide flat armrests, angled seat. Cedar or pine — built in a weekend.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 1 weekend</div>
+        <div class="card-meta-item"><span>💰</span> ~$50–80 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$9 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/adirondack-chair" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <article class="card" data-category="outdoor">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🪵</span>
+      <div class="card-badges"><span class="badge badge-cat">Furniture</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Farmhouse Side Table</h2>
+      <p class="card-desc">A classic 18"×14"×24" side table from basic 2×4 and 1×6 lumber. Lower shelf for storage, farmhouse apron skirt. The perfect first build.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 4–6 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$35–55 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$7 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/farmhouse-side-table" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <article class="card" data-category="storage">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🛖</span>
+      <div class="card-badges"><span class="badge badge-cat">Storage</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">6×4 Firewood Storage Shed</h2>
+      <p class="card-desc">Open-front lean-to shed holds 1.5–2 cords. Pressure-treated frame, corrugated metal roof, raised floor on skids. Keeps wood dry all winter.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 1–2 days</div>
+        <div class="card-meta-item"><span>💰</span> ~$100–150 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$12 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/firewood-shed" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <article class="card" data-category="kids">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🎠</span>
+      <div class="card-badges"><span class="badge badge-cat">Kids</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Kids' Picnic Table</h2>
+      <p class="card-desc">A-frame picnic table perfectly sized for ages 2–8. Built from just 4 boards of 2×4. All edges rounded for safety. Paint it their favorite color.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 2–4 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$30–50 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$7 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/kids-picnic-table" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <article class="card" data-category="garden">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🌿</span>
+      <div class="card-badges"><span class="badge badge-cat">Garden</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">4×8 Raised Garden Bed</h2>
+      <p class="card-desc">Two stacked layers of 2×6 cedar for 11" of growing depth. No angle cuts, no special tools. Built in an afternoon — planted the same day.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 2–3 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$40–70 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$5 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/raised-garden-bed" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 6. Outdoor Potting Bench -->
+  <article class="card" data-category="garden">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🪴</span>
+      <div class="card-badges"><span class="badge badge-cat">Garden</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Outdoor Potting Bench</h2>
+      <p class="card-desc">A 48" cedar workspace with slatted surface, upper display shelf, mid tool shelf, and lower storage. Everything you need at a comfortable standing height.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 4–6 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$60–90 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$9 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/potting-bench" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 7. Floating Wall Shelves -->
+  <article class="card" data-category="indoor">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">📚</span>
+      <div class="card-badges"><span class="badge badge-cat">Indoor</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Floating Wall Shelves</h2>
+      <p class="card-desc">Set of 3 floating shelves, 36" wide × 8" deep. Hidden rod bracket mounting for a clean, modern look. Pine, oak, or walnut — your choice.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 2–3 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$40–70 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$7 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/floating-wall-shelves" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 8. Outdoor Bar Cart -->
+  <article class="card" data-category="outdoor">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🍹</span>
+      <div class="card-badges"><span class="badge badge-cat">Outdoor</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Outdoor Bar Cart</h2>
+      <p class="card-desc">Rolling cedar bar cart on locking casters. Slatted top surface, mid shelf, and front towel bar. Takes the party anywhere in the backyard.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 4–5 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$55–85 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$9 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/outdoor-bar-cart" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 9. Mudroom Bench -->
+  <article class="card" data-category="indoor">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🧥</span>
+      <div class="card-badges"><span class="badge badge-cat">Indoor</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Mudroom Bench with Storage</h2>
+      <p class="card-desc">48" lift-top storage bench with shiplap back panel and 3 coat hooks. Looks like $500 furniture. Built for an entryway, hallway, or mudroom.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 5–7 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$65–100 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$9 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/mudroom-bench" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 10. Chicken Coop -->
+  <article class="card" data-category="outdoor">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🐔</span>
+      <div class="card-badges"><span class="badge badge-cat">Outdoor</span><span class="badge badge-med">Intermediate</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Chicken Coop (4–6 Hens)</h2>
+      <p class="card-desc">4×4 gable-roof coop with attached 4×8 hardware cloth run. Nesting boxes, roost bar, clean-out door, and predator-proof construction.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 2–3 days</div>
+        <div class="card-meta-item"><span>💰</span> ~$120–180 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$14 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/chicken-coop" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 11. Window Box Planter -->
+  <article class="card" data-category="garden">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🌸</span>
+      <div class="card-badges"><span class="badge badge-cat">Garden</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Window Box Planter</h2>
+      <p class="card-desc">Classic 36" cedar window box with drainage holes. 5 boards, 1 hour, zero angle cuts. Scales to any window size. Wall or railing mount options included.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 1–2 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$20–35 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$5 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/window-box-planter" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+  <!-- 12. Workbench -->
+  <article class="card" data-category="workshop">
+    <div class="card-thumb">
+      <div class="card-thumb-bg"></div>
+      <span class="card-thumb-icon">🔧</span>
+      <div class="card-badges"><span class="badge badge-cat">Workshop</span><span class="badge badge-easy">Beginner</span></div>
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">Garage Workbench</h2>
+      <p class="card-desc">6ft × 24" heavy-duty workbench with 4×4 legs, double-layer 2×6 top, lower shelf, and diagonal bracing. The foundation of any serious garage or shop.</p>
+      <div class="card-meta">
+        <div class="card-meta-item"><span>⏱️</span> 4–6 hours</div>
+        <div class="card-meta-item"><span>💰</span> ~$70–110 materials</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-price">$10 <sub>USD</sub></div>
+      <a href="https://simplewoodplan.gumroad.com/l/workbench" class="card-btn" target="_blank">Download <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </article>
+
+</div>
+
+<section class="how" id="how">
+  <div class="how-inner">
+    <h2 class="how-title">How it works</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-icon">🔍</div>
+        <div class="how-step-num">1</div>
+        <h3>Pick your plan</h3>
+        <p>Every plan shows build time, material cost, and skill level upfront. You know exactly what you're getting into before you buy.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">💳</div>
+        <div class="how-step-num">2</div>
+        <h3>Pay securely</h3>
+        <p>Checkout is handled by Gumroad — SSL encrypted, pay by card or PayPal. Your download link arrives by email instantly.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">🏗️</div>
+        <div class="how-step-num">3</div>
+        <h3>Build it</h3>
+        <p>Download your PDF, grab the materials from the shopping list, and follow the step-by-step diagrams. That's it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🪵 Simple Wood Plan</div>
+      <p class="footer-tagline">DIY woodworking plans for real people.</p>
+    </div>
+    <div class="footer-col">
+      <h4>All Plans</h4>
+      <ul>
+        <li><a href="https://simplewoodplan.gumroad.com/l/adirondack-chair" target="_blank">Adirondack Chair — $9</a></li>
+        <li><a href="https://simplewoodplan.gumroad.com/l/farmhouse-side-table" target="_blank">Farmhouse Side Table — $7</a></li>
+        <li><a href="https://simplewoodplan.gumroad.com/l/firewood-shed" target="_blank">Firewood Storage Shed — $12</a></li>
+        <li><a href="https://simplewoodplan.gumroad.com/l/kids-picnic-table" target="_blank">Kids' Picnic Table — $7</a></li>
+        <li><a href="https://simplewoodplan.gumroad.com/l/raised-garden-bed" target="_blank">Raised Garden Bed — $5</a></li>
+          <li><a href="https://simplewoodplan.gumroad.com/l/potting-bench" target="_blank">Outdoor Potting Bench — $9</a></li>
+          <li><a href="https://simplewoodplan.gumroad.com/l/floating-wall-shelves" target="_blank">Floating Wall Shelves — $7</a></li>
+          <li><a href="https://simplewoodplan.gumroad.com/l/outdoor-bar-cart" target="_blank">Outdoor Bar Cart — $9</a></li>
+          <li><a href="https://simplewoodplan.gumroad.com/l/mudroom-bench" target="_blank">Mudroom Bench with Storage — $9</a></li>
+          <li><a href="https://simplewoodplan.gumroad.com/l/chicken-coop" target="_blank">Chicken Coop (4–6 Hens) — $14</a></li>
+          <li><a href="https://simplewoodplan.gumroad.com/l/window-box-planter" target="_blank">Window Box Planter — $5</a></li>
+          <li><a href="https://simplewoodplan.gumroad.com/l/workbench" target="_blank">Garage Workbench — $10</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#bundle">Backyard Starter Bundle — $16</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="https://simplewoodplan.gumroad.com" target="_blank">Gumroad Store</a></li>
+        <li><a href="https://simplewoodplan.com" target="_blank">simplewoodplan.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Payments securely processed by <a href="https://gumroad.com" target="_blank">Gumroad</a>. Plans for personal use only. Always check local building codes before starting.</p>
+    <p>© 2025 Simple Wood Plan</p>
+  </div>
+</footer>
+
+<script>
+  function filterCards(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.category === cat) ? 'flex' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
